@@ -130,15 +130,36 @@ generate_ignore_patterns() {
 	}'
 }
 
+filter_repository_ignores() {
+	if [ ! -f .dotfileignore ]; then
+		cat
+		return
+	fi
+	awk '
+		FILENAME == ".dotfileignore" {
+			if (length($0)) prefixes[$0] = 1
+			next
+		}
+		$0 == ".dotfileignore" { next }
+		{
+			for (prefix in prefixes)
+				if (index($0, prefix) == 1) next
+			print
+		}
+	' .dotfileignore -
+}
+
 dotfiles=$(
 	find -L . -type f |
 		cut -d '/' -f 2- |
-		awk "$(generate_ignore_patterns "$ignores") { print \$0 }"
+		awk "$(generate_ignore_patterns "$ignores") { print \$0 }" |
+		filter_repository_ignores
 )
 dotdirs=$(
 	echo "$GITMODULES" |
 		grep -vxF "$SELF_MODULE" |
-		awk "$(generate_ignore_patterns "$ignores_from_ignorefile") { print \$0 }"
+		awk "$(generate_ignore_patterns "$ignores_from_ignorefile") { print \$0 }" |
+		filter_repository_ignores
 )
 dots="$dotdirs
 $dotfiles"

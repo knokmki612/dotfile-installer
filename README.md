@@ -12,7 +12,25 @@ Example dotfiles repository: https://github.com/knokmki612/dotfiles
 * Can link dotfiles also from more than 2 depth directories
 * Please deploy your dotfiles with rename no dot to your dotfiles repository. dotfile-installer will link files with adding dot prefix. (ex. `cp ~/.bash_profile dotfiles/bash_profile`)
 * dotfile-installer supports gitmodule directory linking as same as other dotfile. You can separate config as gitmodule of  Emacs, Vim, other high independency software.
-* If you want to ignore some local dotfiles, dotfile-installer will add to ~/.dotfileignore. You can choose what you want to manage in dotfiles repository and each environment.
+
+## Ignoring files and submodules
+
+To skip files and submodules on every machine, create a `.dotfileignore` in
+the root of your dotfiles repository. List one repository-relative path
+prefix per line. For example:
+
+```text
+configure.winget
+scoopfile.json
+renovate.json
+```
+
+The installer matches prefixes literally, skips blank lines, and never
+links `.dotfileignore` itself. For example, `config/` skips everything under
+`config/`, while `config` also skips `configure.winget`.
+
+Use `~/.dotfileignore` for machine-specific exclusions. If you decline to
+overwrite a file, the installer appends its path only to `~/.dotfileignore`.
 
 ## Installation & Usage
 
