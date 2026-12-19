@@ -15,7 +15,7 @@
 	along with this program.  If not, see <https://www.gnu.org/licenses/>.
 LICENSE
 
-VERSION='1.3.0'
+VERSION='1.4.0'
 
 usage() {
 	cat <<-USAGE
